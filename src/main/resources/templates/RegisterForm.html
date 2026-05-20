@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+  <title>Register</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="auth-page">
+    <div class="auth-card auth-card-wide fade-in">
+      <div class="auth-icon">
+        <i class="bi bi-person-plus"></i>
+      </div>
+      <h3>Create Patient Account</h3>
+      <p class="auth-subtitle">Register to book appointments and access healthcare services</p>
+
+      <div th:if="${error}" class="alert alert-danger d-flex align-items-center gap-2 mb-3">
+        <i class="bi bi-exclamation-circle"></i>
+        <span th:text="${error}">Error message</span>
+      </div>
+
+      <form th:action="@{/register}" th:object="${patientDto}" method="post" novalidate>
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+            <input type="text" th:field="*{name}" class="form-control" required placeholder="John Doe">
+          </div>
+          <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" th:field="*{user.username}" class="form-control" required placeholder="johndoe">
+            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('user.username')}" th:errors="*{user.username}"></div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" th:field="*{user.password}" class="form-control" required placeholder="Create a password">
+            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('user.password')}" th:errors="*{user.password}"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Gender</label>
+            <select th:field="*{gender}" class="form-select">
+              <option value="">Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Contact Number</label>
+            <input type="text" th:field="*{contact}" class="form-control" placeholder="+1 234 567 890">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 btn-lg mt-2">
+          <i class="bi bi-person-check"></i> Create Account
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="/login">Login here</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

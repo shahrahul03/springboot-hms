@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+  <title>Admin Dashboard</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="dashboard-page">
+    <!-- Welcome Header -->
+    <div class="dash-welcome">
+      <div class="dash-welcome-text">
+        <h2><i class="bi bi-speedometer2 me-2"></i>Dashboard</h2>
+        <p class="mb-0">Welcome back, <strong th:text="${displayName}">Admin</strong>. Here's your hospital overview.</p>
+      </div>
+      <div class="dash-welcome-date">
+        <i class="bi bi-calendar3 me-1"></i>
+        <span id="currentDate"></span>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-xl-2 col-lg-4 col-md-4 col-6">
+        <div class="stat-card-modern stat-blue">
+          <div class="stat-card-inner">
+            <div class="stat-icon-wrap"><i class="bi bi-people"></i></div>
+            <div class="stat-info">
+              <div class="stat-number" th:text="${totalPatients}">0</div>
+              <div class="stat-label">Total Patients</div>
+            </div>
+          </div>
+          <div class="stat-trend"><i class="bi bi-arrow-up"></i> Registered</div>
+        </div>
+      </div>
+      <div class="col-xl-2 col-lg-4 col-md-4 col-6">
+        <div class="stat-card-modern stat-green">
+          <div class="stat-card-inner">
+            <div class="stat-icon-wrap"><i class="bi bi-person-badge"></i></div>
+            <div class="stat-info">
+              <div class="stat-number" th:text="${totalDoctors}">0</div>
+              <div class="stat-label">Total Doctors</div>
+            </div>
+          </div>
+          <div class="stat-trend"><i class="bi bi-arrow-up"></i> Active</div>
+        </div>
+      </div>
+      <div class="col-xl-2 col-lg-4 col-md-4 col-6">
+        <div class="stat-card-modern stat-purple">
+          <div class="stat-card-inner">
+            <div class="stat-icon-wrap"><i class="bi bi-calendar-check"></i></div>
+            <div class="stat-info">
+              <div class="stat-number" th:text="${totalAppointments}">0</div>
+              <div class="stat-label">Appointments</div>
+            </div>
+          </div>
+          <div class="stat-trend"><i class="bi bi-clock"></i> Total booked</div>
+        </div>
+      </div>
+      <div class="col-xl-2 col-lg-4 col-md-4 col-6">
+        <div class="stat-card-modern stat-orange">
+          <div class="stat-card-inner">
+            <div class="stat-icon-wrap"><i class="bi bi-capsule"></i></div>
+            <div class="stat-info">
+              <div class="stat-number" th:text="${totalPrescriptions}">0</div>
+              <div class="stat-label">Prescriptions</div>
+            </div>
+          </div>
+          <div class="stat-trend"><i class="bi bi-arrow-up"></i> Issued</div>
+        </div>
+      </div>
+      <div class="col-xl-2 col-lg-4 col-md-4 col-6">
+        <div class="stat-card-modern stat-red">
+          <div class="stat-card-inner">
+            <div class="stat-icon-wrap"><i class="bi bi-file-earmark-medical"></i></div>
+            <div class="stat-info">
+              <div class="stat-number stat-pending" id="pendingReports">0</div>
+              <div class="stat-label">Pending</div>
+            </div>
+          </div>
+          <div class="stat-trend"><i class="bi bi-exclamation-circle"></i> Awaiting</div>
+        </div>
+      </div>
+      <div class="col-xl-2 col-lg-4 col-md-4 col-6">
+        <div class="stat-card-modern stat-teal">
+          <div class="stat-card-inner">
+            <div class="stat-icon-wrap"><i class="bi bi-calendar-day"></i></div>
+            <div class="stat-info">
+              <div class="stat-number" th:text="${todayAppointments}">0</div>
+              <div class="stat-label">Today</div>
+            </div>
+          </div>
+          <div class="stat-trend"><i class="bi bi-arrow-right"></i> Appointments</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-3 mb-4">
+      <div class="col-lg-8">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div><i class="bi bi-graph-up me-2"></i>Appointment Trends</div>
+            <div class="chart-card-actions">
+              <span class="badge bg-primary-light text-primary">Monthly</span>
+            </div>
+          </div>
+          <div class="chart-card-body">
+            <canvas id="lineChart" height="280"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div><i class="bi bi-pie-chart me-2"></i>Status Distribution</div>
+          </div>
+          <div class="chart-card-body">
+            <canvas id="doughnutChart" height="280"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-lg-6">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div><i class="bi bi-bar-chart me-2"></i>Monthly Patient Registrations</div>
+          </div>
+          <div class="chart-card-body">
+            <canvas id="barChart" height="260"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div><i class="bi bi-person-hearts me-2"></i>Doctor Performance</div>
+          </div>
+          <div class="chart-card-body">
+            <canvas id="horizontalBarChart" height="260"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity + Quick Actions + Recent Table -->
+    <div class="row g-3 mb-4">
+      <div class="col-lg-4">
+        <div class="chart-card h-100">
+          <div class="chart-card-header">
+            <div><i class="bi bi-activity me-2"></i>Recent Activity</div>
+          </div>
+          <div class="chart-card-body p-0">
+            <div class="activity-feed" id="activityFeed">
+              <div class="activity-item">
+                <div class="activity-dot bg-primary"></div>
+                <div class="activity-content">
+                  <p class="activity-text">Loading activity...</p>
+                  <span class="activity-time">Just now</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="chart-card h-100">
+          <div class="chart-card-header">
+            <div><i class="bi bi-lightning me-2"></i>Quick Actions</div>
+          </div>
+          <div class="chart-card-body">
+            <div class="quick-actions-grid">
+              <a href="/admin/add-doctor" class="quick-action-btn">
+                <div class="qa-icon" style="background:var(--color-success-light);color:var(--color-success);">
+                  <i class="bi bi-person-plus"></i>
+                </div>
+                <span>Add Doctor</span>
+              </a>
+              <a href="/admin/appointments" class="quick-action-btn">
+                <div class="qa-icon" style="background:var(--color-info-light);color:var(--color-info);">
+                  <i class="bi bi-calendar-event"></i>
+                </div>
+                <span>Appointments</span>
+              </a>
+              <a href="/admin/doctors" class="quick-action-btn">
+                <div class="qa-icon" style="background:var(--color-warning-light);color:#E65100;">
+                  <i class="bi bi-people"></i>
+                </div>
+                <span>Manage Doctors</span>
+              </a>
+              <a href="/admin/dashboard" class="quick-action-btn">
+                <div class="qa-icon" style="background:var(--color-primary-light);color:var(--color-primary);">
+                  <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <span>Analytics</span>
+              </a>
+              <a href="/admin/profile" class="quick-action-btn">
+                <div class="qa-icon" style="background:var(--color-accent);color:var(--color-primary);">
+                  <i class="bi bi-person-circle"></i>
+                </div>
+                <span>Profile</span>
+              </a>
+              <a href="/" class="quick-action-btn">
+                <div class="qa-icon" style="background:var(--color-danger-light);color:var(--color-danger);">
+                  <i class="bi bi-globe"></i>
+                </div>
+                <span>View Site</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Appointments Table -->
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div><i class="bi bi-table me-2"></i>Recent Appointments</div>
+        <a href="/admin/appointments" class="btn btn-sm btn-outline-primary">View All</a>
+      </div>
+      <div class="chart-card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-dash mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="a, iter : ${recentAppointments}">
+                <td th:text="${iter.index + 1}">1</td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="avatar-initial rounded-circle" th:text="${#strings.substring(a.patientName, 0, 1)}">J</span>
+                    <span th:text="${a.patientName}">John Doe</span>
+                  </div>
+                </td>
+                <td th:text="${a.doctorName}">Dr. Smith</td>
+                <td th:text="${a.date}">2024-06-15</td>
+                <td th:text="${a.time}">10:00 AM</td>
+                <td>
+                  <span class="status-badge" th:classappend="${a.status == 'Approved' ? 'status-approved' : a.status == 'Pending' ? 'status-pending' : a.status == 'Completed' ? 'status-completed' : 'status-rejected'}" th:text="${a.status}">Pending</span>
+                </td>
+              </tr>
+              <tr th:if="${recentAppointments.isEmpty()}">
+                <td colspan="6" class="text-center py-4 text-muted">No appointments yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set current date
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    // Fetch analytics and build charts
+    document.addEventListener('DOMContentLoaded', function() {
+      fetch('/api/v1/analytics/dashboard')
+        .then(r => r.json())
+        .then(function(data) {
+          // Doughnut Chart
+          var ctx1 = document.getElementById('doughnutChart').getContext('2d');
+          new Chart(ctx1, {
+            type: 'doughnut',
+            data: {
+              labels: ['Approved', 'Pending', 'Rejected', 'Completed'],
+              datasets: [{
+                data: [data.approvedAppointments, data.pendingAppointments, data.rejectedAppointments, data.completedAppointments],
+                backgroundColor: ['#2E7D32', '#F9A825', '#D32F2F', '#1E88E5'],
+                borderWidth: 0,
+                hoverOffset: 6
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              cutout: '72%',
+              plugins: {
+                legend: { position: 'bottom', labels: { padding: 12, usePointStyle: true, pointStyle: 'circle', font: { size: 11 } } }
+              }
+            }
+          });
+
+          // Pending badge
+          document.getElementById('pendingReports').textContent = data.pendingAppointments || '0';
+        });
+
+      // Monthly Trends
+      fetch('/api/v1/analytics/monthly-trends')
+        .then(r => r.json())
+        .then(function(data) {
+          var months = data.map(function(d) { return d.month; });
+          var appointments = data.map(function(d) { return d.appointments; });
+          var patients = data.map(function(d) { return d.patients; });
+
+          // Line Chart
+          var ctx2 = document.getElementById('lineChart').getContext('2d');
+          var grad = ctx2.createLinearGradient(0, 0, 0, 250);
+          grad.addColorStop(0, 'rgba(30, 136, 229, 0.25)');
+          grad.addColorStop(1, 'rgba(30, 136, 229, 0)');
+          new Chart(ctx2, {
+            type: 'line',
+            data: {
+              labels: months,
+              datasets: [{
+                label: 'Appointments',
+                data: appointments,
+                borderColor: '#1E88E5',
+                backgroundColor: grad,
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#1E88E5',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 4,
+                pointHoverRadius: 6
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: {
+                legend: { display: false },
+                tooltip: { backgroundColor: '#0A2A66', titleFont: { size: 12 }, bodyFont: { size: 12 }, cornerRadius: 8, padding: 10 }
+              },
+              scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { font: { size: 11 } } },
+                x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+              }
+            }
+          });
+
+          // Bar Chart
+          var ctx3 = document.getElementById('barChart').getContext('2d');
+          var grad2 = ctx3.createLinearGradient(0, 0, 0, 250);
+          grad2.addColorStop(0, 'rgba(10, 42, 102, 0.7)');
+          grad2.addColorStop(1, 'rgba(10, 42, 102, 0.1)');
+          new Chart(ctx3, {
+            type: 'bar',
+            data: {
+              labels: months,
+              datasets: [{
+                label: 'New Patients',
+                data: patients,
+                backgroundColor: grad2,
+                borderColor: '#0A2A66',
+                borderWidth: 1,
+                borderRadius: 4,
+                hoverBackgroundColor: 'rgba(10, 42, 102, 0.85)'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: {
+                legend: { display: false },
+                tooltip: { backgroundColor: '#0A2A66', cornerRadius: 8, padding: 10 }
+              },
+              scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { font: { size: 11 } } },
+                x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+              }
+            }
+          });
+        });
+
+      // Doctor Performance
+      fetch('/api/v1/analytics/doctor-performance')
+        .then(r => r.json())
+        .then(function(data) {
+          var names = data.map(function(d) { return d.name; }).reverse();
+          var counts = data.map(function(d) { return d.appointments; }).reverse();
+          var ctx4 = document.getElementById('horizontalBarChart').getContext('2d');
+          var colors = ['#0A2A66','#1E88E5','#2E7D32','#F9A825','#D32F2F','#0288D1','#E65100','#6B7280'];
+          new Chart(ctx4, {
+            type: 'bar',
+            data: {
+              labels: names,
+              datasets: [{
+                label: 'Appointments',
+                data: counts,
+                backgroundColor: colors.slice(0, names.length),
+                borderRadius: 4,
+                borderSkipped: false
+              }]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: {
+                legend: { display: false },
+                tooltip: { backgroundColor: '#0A2A66', cornerRadius: 8, padding: 10 }
+              },
+              scales: {
+                x: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { font: { size: 10 } } },
+                y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+              }
+            }
+          });
+        });
+
+      // Activity Feed
+      fetch('/api/v1/analytics/dashboard')
+        .then(r => r.json())
+        .then(function(data) {
+          var feed = document.getElementById('activityFeed');
+          var items = [];
+          if (data.totalPatients > 0) items.push({ text: data.totalPatients + ' patients registered in system', icon: 'bi-person-plus', color: '#2E7D32', time: 'System' });
+          if (data.totalDoctors > 0) items.push({ text: data.totalDoctors + ' doctors currently active', icon: 'bi-person-badge', color: '#1E88E5', time: 'System' });
+          if (data.pendingAppointments > 0) items.push({ text: data.pendingAppointments + ' appointments pending approval', icon: 'bi-calendar-check', color: '#F9A825', time: 'Pending' });
+          if (data.completedAppointments > 0) items.push({ text: data.completedAppointments + ' appointments completed', icon: 'bi-check-circle', color: '#2E7D32', time: 'Done' });
+          items.push({ text: 'Dashboard is live and monitoring', icon: 'bi-activity', color: '#0A2A66', time: 'Active' });
+
+          feed.innerHTML = items.map(function(item) {
+            return '<div class="activity-item">' +
+              '<div class="activity-dot" style="background:' + item.color + '"></div>' +
+              '<div class="activity-content">' +
+                '<p class="activity-text">' + item.text + '</p>' +
+                '<span class="activity-time"><i class="bi ' + item.icon + ' me-1"></i>' + item.time + '</span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        });
+    });
+  </script>
+</div>
+</body>
+</html>

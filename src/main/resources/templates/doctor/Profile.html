@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+  <title>My Profile</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="dashboard-page">
+    <div class="page-header">
+      <h2><i class="bi bi-person-circle me-2"></i>My Profile</h2>
+      <p>View your professional information</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="card text-center">
+          <div class="card-body py-5">
+            <div class="mb-3">
+              <i class="bi bi-person-circle" style="font-size: 5rem; color: var(--color-primary);"></i>
+            </div>
+            <h4>Dr. <span th:text="${doctor.name}">Name</span></h4>
+            <p class="text-muted small mb-1">
+              <i class="bi bi-heart-pulse me-1"></i><span th:text="${doctor.specialization}">Specialization</span>
+            </p>
+            <span class="badge bg-primary mt-2">Doctor</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-header"><i class="bi bi-info-circle me-2"></i>Professional Details</div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label text-muted">Full Name</label>
+                <p class="fw-semibold fs-5">Dr. <span th:text="${doctor.name}">Name</span></p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted">Username</label>
+                <p class="fw-semibold" th:text="${doctor.user != null ? doctor.user.username : ''}">Username</p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted">Specialization</label>
+                <p class="fw-semibold"><span class="badge bg-info fs-6" th:text="${doctor.specialization}">Cardio</span></p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted">Consultation Fees</label>
+                <p class="fw-semibold">Rs. <span th:text="${doctor.fees}">500</span></p>
+              </div>
+              <div class="col-12">
+                <label class="form-label text-muted">Available Days</label>
+                <p class="fw-semibold" th:text="${doctor.availableDays}">Mon, Wed, Fri</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

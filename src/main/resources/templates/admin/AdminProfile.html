@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+  <title>Admin Profile</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="dashboard-page">
+    <div class="page-header">
+      <h2><i class="bi bi-person-circle me-2"></i>Admin Profile</h2>
+      <p>Your administrator account information</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="card text-center">
+          <div class="card-body py-5">
+            <div class="mb-3">
+              <i class="bi bi-person-circle" style="font-size: 5rem; color: var(--color-primary);"></i>
+            </div>
+            <h4>Administrator</h4>
+            <p class="text-muted small mb-1">
+              <i class="bi bi-shield-lock me-1"></i>System Admin
+            </p>
+            <span class="badge bg-primary mt-2">Administrator</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-header"><i class="bi bi-info-circle me-2"></i>Account Details</div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label text-muted">Username</label>
+                <p class="fw-semibold fs-5" th:text="${admin != null ? admin.username : 'admin'}">admin</p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted">Role</label>
+                <p class="fw-semibold"><span class="badge bg-primary">ROLE_ADMIN</span></p>
+              </div>
+              <div class="col-12">
+                <label class="form-label text-muted">Access Level</label>
+                <p class="text-muted">Full system access — manage doctors, appointments, patients, and system settings.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

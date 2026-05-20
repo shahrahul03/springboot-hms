@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+  <title>My Prescriptions</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="dashboard-page">
+    <div class="page-header">
+      <h2><i class="bi bi-file-earmark-medical me-2"></i>My Prescriptions</h2>
+      <p>View and download your prescriptions from your doctors</p>
+    </div>
+
+    <div class="card">
+      <div class="table-toolbar">
+        <span class="table-info"><i class="bi bi-file-earmark-medical me-1"></i> <span th:text="${#lists.size(prescriptions)}">0</span> prescription(s)</span>
+        <div class="search-bar">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" class="form-control form-control-sm" id="prescSearch" placeholder="Search prescriptions..." onkeyup="filterTable('prescSearch', 'prescTable')">
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="prescTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Doctor</th>
+              <th>Medicine</th>
+              <th>Dosage</th>
+              <th>Instructions</th>
+              <th class="text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="pres : ${prescriptions}">
+              <td class="text-muted" th:text="${pres.date}">Date</td>
+              <td class="fw-semibold">Dr. <span th:text="${pres.doctorName}">Doctor</span></td>
+              <td th:text="${pres.medicineName}">Medicine</td>
+              <td><span class="badge bg-info" th:text="${pres.dosage}">Dosage</span></td>
+              <td class="text-muted text-truncate" style="max-width: 200px;" th:text="${pres.instructions}">Instructions</td>
+              <td class="text-center">
+                <a th:href="@{/prescriptions/download/{id}(id=${pres.id})}" class="btn btn-outline-primary btn-sm">
+                  <i class="bi bi-download me-1"></i> PDF
+                </a>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(prescriptions)}">
+              <td colspan="6">
+                <div class="empty-state">
+                  <i class="bi bi-file-earmark-x"></i>
+                  <h5>No Prescriptions</h5>
+                  <p>You have no prescriptions yet.</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

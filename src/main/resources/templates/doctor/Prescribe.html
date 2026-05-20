@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+  <title>Write Prescription</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="dashboard-page">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header">
+            <i class="bi bi-file-earmark-medical me-2"></i>Write Prescription
+          </div>
+          <div class="card-body">
+            <div class="text-center mb-4">
+              <div class="auth-icon" style="margin: 0 auto 0.75rem;">
+                <i class="bi bi-file-earmark-medical" style="font-size: 2rem; color: var(--color-primary);"></i>
+              </div>
+              <h5 class="mb-1">Prescription for <span class="text-primary" th:text="${prescription.patientName}">Patient</span></h5>
+              <p class="text-muted small mb-0">Fill in the medication details below</p>
+            </div>
+
+            <form th:action="@{/doctor/prescribe}" th:object="${prescription}" method="post">
+              <input type="hidden" th:field="*{appointmentId}">
+              <input type="hidden" th:field="*{patientId}">
+              <input type="hidden" th:field="*{patientName}">
+              <input type="hidden" th:field="*{doctorId}">
+              <input type="hidden" th:field="*{doctorName}">
+
+              <div class="mb-3">
+                <label class="form-label">Medicine Name</label>
+                <input type="text" th:field="*{medicineName}" class="form-control" required placeholder="e.g. Paracetamol 500mg">
+                <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('medicineName')}" th:errors="*{medicineName}"></div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Dosage</label>
+                <input type="text" th:field="*{dosage}" class="form-control" required placeholder="e.g. 1-0-1 (After Food)">
+                <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('dosage')}" th:errors="*{dosage}"></div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Instructions</label>
+                <textarea th:field="*{instructions}" class="form-control" rows="3" required placeholder="e.g. Take with warm water for 5 days"></textarea>
+                <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('instructions')}" th:errors="*{instructions}"></div>
+              </div>
+
+              <div class="d-flex gap-2 justify-content-end">
+                <a href="/doctor/dashboard" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">
+                  <i class="bi bi-check-lg"></i> Submit Prescription
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

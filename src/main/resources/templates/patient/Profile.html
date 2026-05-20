@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+  <title>My Profile</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="dashboard-page">
+    <div class="page-header">
+      <h2><i class="bi bi-person-circle me-2"></i>My Profile</h2>
+      <p>View and update your personal information</p>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success d-none" role="alert">
+      <i class="bi bi-check-circle me-2"></i><span th:text="${success}">Updated</span>
+    </div>
+    <div th:if="${error}" class="alert alert-danger d-none" role="alert">
+      <i class="bi bi-exclamation-circle me-2"></i><span th:text="${error}">Error</span>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="card text-center">
+          <div class="card-body py-5">
+            <div class="mb-3">
+              <i class="bi bi-person-circle" style="font-size: 5rem; color: var(--color-primary);"></i>
+            </div>
+            <h4 th:text="${patient.name}">Patient Name</h4>
+            <p class="text-muted small mb-1">
+              <i class="bi bi-person-badge me-1"></i>Patient
+            </p>
+            <p class="text-muted small mb-0">
+              <i class="bi bi-gender-ambiguous me-1"></i><span th:text="${patient.gender}">Gender</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-header"><i class="bi bi-pencil-square me-2"></i>Edit Profile</div>
+          <div class="card-body">
+            <form th:action="@{/patient/profile/update}" th:object="${patient}" method="post">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" th:field="*{name}" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Username</label>
+                  <input type="text" class="form-control" th:value="${patient.user != null ? patient.user.username : ''}" disabled>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Gender</label>
+                  <select th:field="*{gender}" class="form-select">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Contact Number</label>
+                  <input type="text" th:field="*{contact}" class="form-control">
+                </div>
+                <div class="col-12 mt-3">
+                  <hr>
+                  <h6 class="text-muted mb-3"><i class="bi bi-key me-1"></i>Change Password (optional)</h6>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">New Password</label>
+                  <input type="password" name="newPassword" class="form-control" placeholder="Leave blank to keep current">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Confirm Password</label>
+                  <input type="password" name="confirmPassword" class="form-control" placeholder="Re-enter new password">
+                </div>
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg"></i> Save Changes
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+  <title>Manage Appointments</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="dashboard-page">
+    <div class="page-header">
+      <h2><i class="bi bi-calendar-check-fill me-2"></i>Manage Appointments</h2>
+      <p>View and manage all patient appointments</p>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success d-none" role="alert">
+      <i class="bi bi-check-circle me-2"></i><span th:text="${success}">Appointment updated</span>
+    </div>
+
+    <div class="card">
+      <div class="table-toolbar">
+        <span class="table-info"><i class="bi bi-calendar-check me-1"></i> <span th:text="${#lists.size(appointments)}">0</span> appointment(s)</span>
+        <div class="d-flex gap-2 align-items-center">
+          <select class="form-select form-select-sm" style="width: auto;" id="statusFilter" onchange="filterByStatus()">
+            <option value="">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <div class="search-bar">
+            <i class="bi bi-search search-icon"></i>
+            <input type="text" class="form-control form-control-sm" id="apptSearch" placeholder="Search..." onkeyup="filterTable('apptSearch', 'apptTable')">
+          </div>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="apptTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th class="text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="appt, stat : ${appointments}">
+              <td th:text="${stat.count}">1</td>
+              <td class="fw-semibold" th:text="${appt.patientName}">Patient</td>
+              <td>Dr. <span th:text="${appt.doctorName}">Doctor</span></td>
+              <td th:text="${appt.date}">Date</td>
+              <td th:text="${appt.time}">Time</td>
+              <td>
+                <span class="badge"
+                      th:classappend="${appt.status == 'Approved'} ? 'bg-success' : (${appt.status == 'Cancelled'} ? 'bg-danger' : (${appt.status == 'Completed'} ? 'bg-primary' : 'bg-warning'))"
+                      th:text="${appt.status}">Pending</span>
+              </td>
+              <td class="text-center">
+                <form th:action="@{/admin/appointment/update-status}" method="post" class="d-inline-flex gap-2">
+                  <input type="hidden" name="appointmentId" th:value="${appt.id}">
+                  <select name="status" class="form-select form-select-sm" style="width: auto; min-width: 110px;">
+                    <option value="Pending" th:selected="${appt.status == 'Pending'}">Pending</option>
+                    <option value="Approved" th:selected="${appt.status == 'Approved'}">Approved</option>
+                    <option value="Cancelled" th:selected="${appt.status == 'Cancelled'}">Cancelled</option>
+                    <option value="Completed" th:selected="${appt.status == 'Completed'}">Completed</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary btn-sm">
+                    <i class="bi bi-check-lg"></i> Update
+                  </button>
+                </form>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(appointments)}">
+              <td colspan="7">
+                <div class="empty-state">
+                  <i class="bi bi-calendar-x"></i>
+                  <h5>No Appointments</h5>
+                  <p>No appointments have been scheduled yet.</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function filterByStatus() {
+      var status = document.getElementById('statusFilter').value.toUpperCase();
+      var table = document.getElementById('apptTable');
+      var rows = table.getElementsByTagName('tr');
+      for (var i = 1; i < rows.length; i++) {
+        var statusCell = rows[i].getElementsByTagName('td');
+        if (statusCell.length >= 6) {
+          var cellText = statusCell[5].textContent || statusCell[5].innerText;
+          rows[i].style.display = (!status || cellText.toUpperCase().indexOf(status) > -1) ? '' : 'none';
+        }
+      }
+    }
+  </script>
+</div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+  <title>Contact Us</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <section class="hero-section text-center">
+    <div class="container">
+      <div class="hero-icon">
+        <i class="bi bi-envelope"></i>
+      </div>
+      <h1>Contact Us</h1>
+      <p class="lead">We'd love to hear from you. Get in touch with our team.</p>
+    </div>
+  </section>
+
+  <section class="container py-5">
+    <div th:if="${msg}" class="alert alert-success d-flex align-items-center gap-2 mb-4">
+      <i class="bi bi-check-circle"></i>
+      <span th:text="${msg}">Success</span>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <h3>Get In Touch</h3>
+        <p class="text-muted mb-4">Have questions, feedback, or need assistance? Reach out to us through any of the channels below.</p>
+
+        <div class="d-flex align-items-start gap-3 mb-4">
+          <div class="stat-icon bg-primary-light flex-shrink-0" style="color:var(--color-primary);width:44px;height:44px;">
+            <i class="bi bi-geo-alt"></i>
+          </div>
+          <div>
+            <h6 class="mb-1">Our Address</h6>
+            <p class="text-muted mb-0 small">123 Healthcare Avenue, Medical District, City 400001</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-start gap-3 mb-4">
+          <div class="stat-icon bg-success-light flex-shrink-0" style="color:var(--color-success);width:44px;height:44px;">
+            <i class="bi bi-envelope"></i>
+          </div>
+          <div>
+            <h6 class="mb-1">Email Us</h6>
+            <p class="text-muted mb-0 small">support@hospitalms.com</p>
+            <p class="text-muted mb-0 small">info@hospitalms.com</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-start gap-3 mb-4">
+          <div class="stat-icon bg-info-light flex-shrink-0" style="color:var(--color-info);width:44px;height:44px;">
+            <i class="bi bi-telephone"></i>
+          </div>
+          <div>
+            <h6 class="mb-1">Call Us</h6>
+            <p class="text-muted mb-0 small">+1 (555) 123-4567</p>
+            <p class="text-muted mb-0 small">+1 (555) 987-6543</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-start gap-3">
+          <div class="stat-icon bg-warning-light flex-shrink-0" style="color:#E65100;width:44px;height:44px;">
+            <i class="bi bi-clock"></i>
+          </div>
+          <div>
+            <h6 class="mb-1">Working Hours</h6>
+            <p class="text-muted mb-0 small">Mon - Fri: 8:00 AM - 8:00 PM</p>
+            <p class="text-muted mb-0 small">Sat: 9:00 AM - 5:00 PM</p>
+            <p class="text-muted mb-0 small">Sun: Closed</p>
+          </div>
+        </div>
+
+        <div class="mt-4 bg-light rounded-lg p-4 text-center" style="height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+          <i class="bi bi-map fs-1 text-muted mb-2"></i>
+          <p class="text-muted small mb-0">Map Integration</p>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="card">
+          <div class="card-header"><i class="bi bi-send me-2"></i>Send Us a Message</div>
+          <div class="card-body">
+            <form th:action="@{/contact}" method="post" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                  <input type="text" name="name" class="form-control" required placeholder="John Doe" maxlength="100">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email Address <span class="text-danger">*</span></label>
+                  <input type="email" name="email" class="form-control" required placeholder="john@example.com">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Subject <span class="text-danger">*</span></label>
+                  <input type="text" name="subject" class="form-control" required placeholder="How can we help?" maxlength="200">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Message <span class="text-danger">*</span></label>
+                  <textarea name="message" class="form-control" rows="5" required placeholder="Write your message here..." maxlength="2000"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send"></i> Send Message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

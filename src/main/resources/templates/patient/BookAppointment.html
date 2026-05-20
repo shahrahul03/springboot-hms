@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+  <title>Book Appointment</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="dashboard-page">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header">
+            <a href="/patient/home" class="text-decoration-none text-white me-2">
+              <i class="bi bi-arrow-left"></i>
+            </a>
+            <i class="bi bi-calendar-plus-fill me-2"></i>Book Appointment
+          </div>
+          <div class="card-body">
+            <p class="text-muted mb-4">Schedule a consultation with one of our specialists</p>
+
+            <form th:action="@{/patient/book}" th:object="${appointment}" method="post">
+              <div class="mb-3">
+                <label class="form-label">Select Doctor</label>
+                <select th:field="*{doctorId}" class="form-select" required>
+                  <option value="">-- Choose a Doctor --</option>
+                  <option th:each="doc : ${doctors}"
+                          th:value="${doc.id}"
+                          th:text="${'Dr. ' + doc.name + ' (' + doc.specialization + ') - Rs. ' + doc.fees}"></option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Appointment Date</label>
+                <input type="date" th:field="*{date}" class="form-control" required
+                       th:min="${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}">
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Preferred Time</label>
+                <select th:field="*{time}" class="form-select" required>
+                  <option value="">-- Select Time Slot --</option>
+                  <option value="09:00 AM">09:00 AM</option>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="12:00 PM">12:00 PM</option>
+                  <option value="02:00 PM">02:00 PM</option>
+                  <option value="03:00 PM">03:00 PM</option>
+                  <option value="04:00 PM">04:00 PM</option>
+                  <option value="05:00 PM">05:00 PM</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 btn-lg">
+                <i class="bi bi-check-lg"></i> Book Appointment
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout}">
+<head>
+  <title>Home</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+  <!-- Hero -->
+  <section class="hero-section text-center">
+    <div class="container">
+      <div class="hero-icon">
+        <i class="bi bi-hospital"></i>
+      </div>
+      <h1>Welcome to Hospital Management System</h1>
+      <p class="lead">Streamlining healthcare operations with modern digital solutions for administrators, doctors, and patients.</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="/login" class="btn btn-primary btn-lg px-4">Sign In</a>
+        <a href="/register" class="btn btn-outline-primary btn-lg px-4">Register Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="container py-5">
+    <div class="text-center mb-5">
+      <h2>Our Services</h2>
+      <p class="text-muted">Comprehensive healthcare solutions at your fingertips</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3 col-6">
+        <div class="feature-card text-center">
+          <div class="feature-icon mx-auto" style="color: var(--color-primary);"><i class="bi bi-calendar-plus fs-2"></i></div>
+          <h5>Appointments</h5>
+          <p class="small text-muted">Book and manage appointments online</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="feature-card text-center">
+          <div class="feature-icon mx-auto" style="color: var(--color-primary-light);"><i class="bi bi-capsule fs-2"></i></div>
+          <h5>Prescriptions</h5>
+          <p class="small text-muted">Digital prescriptions with ease</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="feature-card text-center">
+          <div class="feature-icon mx-auto" style="color: var(--color-success);"><i class="bi bi-file-earmark-medical fs-2"></i></div>
+          <h5>Reports</h5>
+          <p class="small text-muted">Secure medical report management</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="feature-card text-center">
+          <div class="feature-icon mx-auto" style="color: var(--color-accent);"><i class="bi bi-graph-up-arrow fs-2"></i></div>
+          <h5>Analytics</h5>
+          <p class="small text-muted">Insights for better decisions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="bg-light py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2>Why Choose Us</h2>
+        <p class="text-muted">We are committed to delivering excellence in healthcare management</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3 col-6">
+          <div class="card text-center h-100 border-0 shadow-sm">
+            <div class="card-body py-4">
+              <div class="mb-3"><i class="bi bi-person-hearts fs-1" style="color: var(--color-primary);"></i></div>
+              <h6>Experienced Doctors</h6>
+              <p class="small text-muted mb-0">Skilled professionals dedicated to your health</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card text-center h-100 border-0 shadow-sm">
+            <div class="card-body py-4">
+              <div class="mb-3"><i class="bi bi-shield-check fs-1" style="color: var(--color-success);"></i></div>
+              <h6>Secure Records</h6>
+              <p class="small text-muted mb-0">Your data is protected and confidential</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card text-center h-100 border-0 shadow-sm">
+            <div class="card-body py-4">
+              <div class="mb-3"><i class="bi bi-clock-history fs-1" style="color: var(--color-accent);"></i></div>
+              <h6>Fast Appointments</h6>
+              <p class="small text-muted mb-0">Quick scheduling with minimal wait times</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="card text-center h-100 border-0 shadow-sm">
+            <div class="card-body py-4">
+              <div class="mb-3"><i class="bi bi-laptop fs-1" style="color: var(--color-primary-light);"></i></div>
+              <h6>Digital Healthcare</h6>
+              <p class="small text-muted mb-0">Modern solutions for modern healthcare</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="container py-5">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-lg-3">
+        <div class="stat-card p-4">
+          <div class="stat-value fs-1" style="color:var(--color-primary);">50+</div>
+          <div class="stat-label">Expert Doctors</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card p-4">
+          <div class="stat-value fs-1" style="color:var(--color-success);">1000+</div>
+          <div class="stat-label">Happy Patients</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card p-4">
+          <div class="stat-value fs-1" style="color:var(--color-accent);">5000+</div>
+          <div class="stat-label">Appointments</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card p-4">
+          <div class="stat-value fs-1" style="color:var(--color-primary-light);">1000+</div>
+          <div class="stat-label">Reports</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-5" style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);">
+    <div class="container text-center">
+      <h3 class="text-white mb-3">Ready to Get Started?</h3>
+      <p class="text-white-50 mb-4">Join thousands of patients who trust our healthcare platform.</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="/register" class="btn btn-light btn-lg px-4">Register Now</a>
+        <a href="/contact" class="btn btn-outline-light btn-lg px-4">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
